@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGITAL EMPIRE PRO — Sovereign Digital Assets & Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        empire: {
+                            950: '#030712',
+                            900: '#0a0f1d',
+                            800: '#111827',
+                            700: '#1f293d',
+                            600: '#374151',
+                            accent: '#38bdf8',
+                            gold: '#f59e0b',
+                            purple: '#8b5cf6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        display: ['Outfit', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head> 
+<body class="bg-empire-950 text-slate-100 font-sans antialiased selection:bg-empire-accent selection:text-empire-950 overflow-x-hidden">
+
+    <!-- Ambient Glow Background -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-[40%] -left-[20%] w-[70vw] h-[70vw] rounded-full bg-indigo-900/20 blur-[140px]"></div>
+        <div class="absolute top-[30%] -right-[20%] w-[60vw] h-[60vw] rounded-full bg-cyan-900/15 blur-[160px]"></div>
+        <div class="absolute -bottom-[20%] left-[20%] w-[60vw] h-[60vw] rounded-full bg-purple-900/15 blur-[150px]"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-empire-950/70 border-b border-white/10 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <span class="font-display font-black text-xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-cyan-400">DIGITAL EMPIRE</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-300">
+                <a href="#catalog" class="hover:text-cyan-400 transition-colors">Catalog</a>
+                <a href="#ecosystem" class="hover:text-cyan-400 transition-colors">Ecosystem</a>
+                <a href="blog.html" class="hover:text-cyan-400 transition-colors">Intelligence & Blog</a>
+                <a href="#contact" class="hover:text-cyan-400 transition-colors">Secure Access</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <button onclick="toggleCart()" class="relative p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-cyan-500/50 hover:bg-white/10 transition-all text-slate-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                    <span id="cart-badge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-cyan-400 text-empire-950 font-bold text-xs flex items-center justify-center shadow-lg">0</span>
+                </button>
+
+                <a href="#catalog" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl font-display font-semibold text-sm bg-gradient-to-r from-cyan-400 to-indigo-500 text-empire-950 hover:brightness-110 shadow-lg shadow-cyan-500/25 transition-all">
+                    Deploy Asset
+                </a>
+
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-empire-950/95 backdrop-blur-2xl flex flex-col items-center justify-center gap-8 text-xl font-display font-bold transition-transform duration-300 translate-x-full md:hidden">
+        <a href="#catalog" onclick="toggleMobileMenu()" class="hover:text-cyan-400">Catalog</a>
+        <a href="#ecosystem" onclick="toggleMobileMenu()" class="hover:text-cyan-400">Ecosystem</a>
+        <a href="blog.html" class="hover:text-cyan-400">Intelligence & Blog</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="hover:text-cyan-400">Secure Access</a>
+        <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 p-3 rounded-full bg-white/10 text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-28 pb-20 px-6 z-10">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 font-mono text-xs uppercase tracking-widest mb-8 animate-pulse">
+                <span class="w-2 h-2 rounded-full bg-cyan-400"></span> Sovereign Digital Infrastructure v4.9
+            </div>
+
+            <h1 class="hero-title font-display font-black text-5xl sm:text-7xl lg:text-8xl tracking-tight text-white mb-8 leading-[1.05]">
+                Architect Your <br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-500">Digital Empire</span>
+            </h1>
+
+            <p class="hero-subtitle max-w-2xl mx-auto text-lg sm:text-xl text-slate-400 mb-12 font-normal leading-relaxed">
+                Elite software architectures, automated wealth engines, high-conversion design systems, and elite proprietary intelligence for the modern digital sovereign.
+            </p>
+
+            <div class="hero-btns flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#catalog" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-empire-950 font-display font-bold text-base hover:brightness-110 shadow-xl shadow-cyan-500/25 transition-all text-center">
+                    Explore Asset Vault
+                </a>
+                <a href="blog.html" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 text-white font-display font-semibold text-base transition-all text-center">
+                    Read Intelligence Briefs
+                </a>
+            </div>
+
+            <!-- Metrics Bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 pt-12 border-t border-white/10">
+                <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                    <div class="font-display font-black text-3xl text-cyan-400 mb-1">$42M+</div>
+                    <div class="text-xs text-slate-400 uppercase font-mono tracking-wider">Client Revenue Generated</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                    <div class="font-display font-black text-3xl text-indigo-400 mb-1">14.2k</div>
+                    <div class="text-xs text-slate-400 uppercase font-mono tracking-wider">Active Sovereigns</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                    <div class="font-display font-black text-3xl text-purple-400 mb-1">100%</div>
+                    <div class="text-xs text-slate-400 uppercase font-mono tracking-wider">Proprietary Codebase</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                    <div class="font-display font-black text-3xl text-amber-400 mb-1">24/7</div>
+                    <div class="text-xs text-slate-400 uppercase font-mono tracking-wider">Encrypted Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="py-28 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                <div>
+                    <span class="text-cyan-400 font-mono text-xs uppercase tracking-widest block mb-3">// THE ASSET VAULT</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">Ready-to-Deploy Assets</h2>
+                </div>
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2 mt-6 md:mt-0">
+                    <button onclick="filterProducts('all')" class="filter-btn active px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cyan-400 text-empire-950 transition-all">ALL ASSETS</button>
+                    <button onclick="filterProducts('saas')" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition-all">SAAS BOILERPLATES</button>
+                    <button onclick="filterProducts('ai')" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition-all">AI AGENTS</button>
+                    <button onclick="filterProducts('crypto')" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition-all">TRADING BOTS</button>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Products injected dynamically by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Ecosystem / Features Section -->
+    <section id="ecosystem" class="py-28 px-6 relative z-10 bg-gradient-to-b from-transparent via-empire-900/50 to-transparent">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-indigo-400 font-mono text-xs uppercase tracking-widest block mb-3">// UNCOMPROMISING STANDARDS</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight mb-6">Built for High-Performance Operators</h2>
+                <p class="text-slate-400 text-lg">Every digital asset in our vault undergoes rigorous security auditing, stress testing, and UX Pro Max optimization before release.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-8 rounded-3xl bg-empire-800/40 border border-white/10 backdrop-blur-xl hover:border-cyan-500/50 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Lightning Execution</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Optimized for zero latency, sub-second page loads, and bulletproof scalability across global clusters.</p>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-empire-800/40 border border-white/10 backdrop-blur-xl hover:border-indigo-500/50 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Sovereign Security</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Zero third-party telemetry, end-to-end encrypted codebase, and bulletproof payment gateways.</p>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-empire-800/40 border border-white/10 backdrop-blur-xl hover:border-purple-500/50 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Maximum ROI Design</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Crafted using UI/UX Pro Max standards, GSAP motion choreography, and high-converting layouts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter / Secure Access Section -->
+    <section id="contact" class="py-28 px-6 relative z-10">
+        <div class="max-w-4xl mx-auto p-10 sm:p-16 rounded-3xl bg-gradient-to-br from-empire-800/80 to-empire-900/90 border border-white/15 backdrop-blur-2xl text-center relative overflow-hidden shadow-2xl">
+            <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-cyan-500/10 blur-[80px]"></div>
+            <span class="text-cyan-400 font-mono text-xs uppercase tracking-widest block mb-3">// INNER CIRCLE INTEL</span>
+            <h2 class="font-display font-black text-3xl sm:text-4xl text-white mb-4">Join the Digital Empire Syndicate</h2>
+            <p class="text-slate-400 max-w-lg mx-auto mb-8 text-sm sm:text-base">Receive weekly unreleased code snippets, market analyses, and insider drops directly to your encrypted inbox.</p>
+            
+            <form onsubmit="handleSubscribe(event)" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                <input type="email" required placeholder="Enter your encrypted email..." class="flex-1 px-5 py-4 rounded-xl bg-empire-950 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors text-sm">
+                <button type="submit" class="px-6 py-4 rounded-xl bg-cyan-400 text-empire-950 font-display font-bold hover:bg-cyan-300 transition-colors text-sm shadow-lg shadow-cyan-400/20">
+                    Request Access
+                </button>
+            </form>
+            <div id="sub-success" class="hidden mt-4 text-cyan-400 font-mono text-xs">Access granted. Welcome to the Syndicate.</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-16 px-6 relative z-10 bg-empire-950">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+            <div class="md:col-span-2">
+                <a href="index.html" class="flex items-center gap-3 mb-4">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-indigo-500 flex items-center justify-center">
+                        <svg class="w-4 h-4 text-empire-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <span class="font-display font-bold text-lg text-white">DIGITAL EMPIRE PRO</span>
+                </a>
+                <p class="text-slate-400 text-sm max-w-sm mb-6">Sovereign digital infrastructure, automated wealth engines, and high-performance software for elite builders.</p>
+                <div class="text-xs font-mono text-slate-500">© <span id="copyright-year"></span> DIGITAL EMPIRE. ALL RIGHTS RESERVED.</div>
+            </div>
+
+            <div>
+                <h4 class="font-display font-semibold text-white text-sm mb-4 uppercase tracking-wider">Navigation</h4>
+                <ul class="space-y-2.5 text-sm text-slate-400">
+                    <li><a href="#catalog" class="hover:text-cyan-400 transition-colors">Asset Vault</a></li>
+                    <li><a href="#ecosystem" class="hover:text-cyan-400 transition-colors">Ecosystem</a></li>
+                    <li><a href="blog.html" class="hover:text-cyan-400 transition-colors">Intelligence & Blog</a></li>
+                    <li><a href="#contact" class="hover:text-cyan-400 transition-colors">Secure Access</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-display font-semibold text-white text-sm mb-4 uppercase tracking-wider">Secure Payment Gateways</h4>
+                <ul class="space-y-2.5 text-sm text-slate-400 font-mono">
+                    <li><a href="https://paypal.me/PerloBilal" target="_blank" class="hover:text-cyan-400 transition-colors flex items-center gap-2"><span>🔗</span> PayPal Gateway</a></li>
+                    <li><a href="https://www.binance.com" target="_blank" class="hover:text-cyan-400 transition-colors flex items-center gap-2"><span>🔗</span> Binance Pay (Bilal_BOUKALKHA)</a></li>
+                    <li><span class="text-xs text-slate-500 block break-all">USDT TRC20: TQPudrD33v3Fn6aZKR29YjgujyPDEKFiuu</span></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-over Cart / Checkout Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 pointer-events-none">
+        <div id="cart-backdrop" class="absolute inset-0 bg-empire-950/80 backdrop-blur-sm opacity-0 transition-opacity duration-300 pointer-events-none" onclick="toggleCart()"></div>
+        <div id="cart-panel" class="absolute top-0 right-0 h-full w-full max-w-md bg-empire-900 border-l border-white/10 shadow-2xl flex flex-col transition-transform duration-300 translate-x-full pointer-events-auto">
+            <div class="p-6 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                    <h3 class="font-display font-bold text-lg text-white">Deployment Queue (<span id="cart-count">0</span>)</h3>
+                </div>
+                <button onclick="toggleCart()" class="p-2 rounded-xl bg-white/5 text-slate-400 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Cart items injected here -->
+            </div>
+
+            <div class="p-6 border-t border-white/10 bg-empire-950">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-slate-400 text-sm">Total Investment:</span>
+                    <span id="cart-total" class="font-display font-black text-2xl text-cyan-400">$0.00</span>
+                </div>
+                <button onclick="openCheckoutModal()" id="checkout-btn" class="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-empire-950 font-display font-bold hover:brightness-110 shadow-lg shadow-cyan-500/25 transition-all">
+                    Proceed to Secure Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-empire-950/85 backdrop-blur-xl opacity-0 pointer-events-none transition-all duration-300">
+        <div class="w-full max-w-xl bg-empire-900 border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl relative scale-95 transition-transform duration-300" id="checkout-modal-content">
+            <button onclick="closeCheckoutModal()" class="absolute top-6 right-6 p-2 rounded-full bg-white/5 text-slate-400 hover:text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <div class="mb-6">
+                <span class="text-cyan-400 font-mono text-xs uppercase tracking-widest block mb-1">// SECURE PAYMENT GATEWAY</span>
+                <h3 class="font-display font-bold text-2xl text-white">Complete Your Acquisition</h3>
+            </div>
+
+            <div class="mb-6 p-4 rounded-2xl bg-empire-950 border border-white/10">
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-slate-400">Total Assets:</span>
+                    <span id="modal-item-count" class="text-white font-mono">0 items</span>
+                </div>
+                <div class="flex justify-between text-lg font-bold">
+                    <span class="text-slate-200">Amount Due:</span>
+                    <span id="modal-total-amount" class="text-cyan-400 font-mono">$0.00</span>
+                </div>
+            </div>
+
+            <div class="space-y-4 mb-8">
+                <label class="block text-xs font-mono uppercase tracking-wider text-slate-400">Select Payment Provider (.env Configured)</label>
+                
+                <a href="https://paypal.me/PerloBilal" target="_blank" onclick="handlePaymentRedirect('PayPal')" class="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-cyan-500/50 hover:bg-white/10 transition-all group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold font-display">PP</div>
+                        <div>
+                            <div class="font-display font-semibold text-white group-hover:text-cyan-400 transition-colors">PayPal Instant Checkout</div>
+                            <div class="text-xs text-slate-400 font-mono">paypal.me/PerloBilal</div>
+                        </div>
+                    </div>
+                    <span class="text-xs font-mono text-cyan-400">Pay Now →</span>
+                </a>
+
+                <a href="https://www.binance.com" target="_blank" onclick="handlePaymentRedirect('Binance')" class="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-500/50 hover:bg-white/10 transition-all group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold font-display">BN</div>
+                        <div>
+                            <div class="font-display font-semibold text-white group-hover:text-amber-400 transition-colors">Binance Pay Transfer</div>
+                            <div class="text-xs text-slate-400 font-mono">ID: Bilal_BOUKALKHA</div>
+                        </div>
+                    </div>
+                    <span class="text-xs font-mono text-amber-400">Pay Now →</span>
+                </a>
+
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold font-display">USDT</div>
+                        <div>
+                            <div class="font-display font-semibold text-white">USDT TRC20 Secure Transfer</div>
+                            <div class="text-xs text-slate-400 font-mono">TRC20 Network</div>
+                        </div>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-empire-950 font-mono text-xs text-slate-300 select-all border border-white/5">
+                        TQPudrD33v3Fn6aZKR29YjgujyPDEKFiuu
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-center text-xs text-slate-500 font-mono">
+                After payment completion, instant asset download link & GitHub repository invite will be dispatched within 60 seconds.
+            </p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
