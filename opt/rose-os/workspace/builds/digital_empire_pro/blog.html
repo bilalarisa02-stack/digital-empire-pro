@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTELLIGENCE & BRIEFINGS — Digital Empire Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        empire: {
+                            950: '#030712',
+                            900: '#0a0f1d',
+                            800: '#111827',
+                            700: '#1f293d',
+                            600: '#374151',
+                            accent: '#38bdf8',
+                            gold: '#f59e0b',
+                            purple: '#8b5cf6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        display: ['Outfit', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body class="bg-empire-950 text-slate-100 font-sans antialiased selection:bg-empire-accent selection:text-empire-950 overflow-x-hidden">
+
+    <!-- Ambient Glow Background -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-[30%] -right-[20%] w-[70vw] h-[70vw] rounded-full bg-indigo-900/15 blur-[140px]"></div>
+        <div class="absolute bottom-[10%] -left-[20%] w-[60vw] h-[60vw] rounded-full bg-cyan-900/10 blur-[160px]"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-empire-950/70 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <span class="font-display font-black text-xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-cyan-400">DIGITAL EMPIRE</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-300">
+                <a href="index.html#catalog" class="hover:text-cyan-400 transition-colors">Catalog</a>
+                <a href="index.html#ecosystem" class="hover:text-cyan-400 transition-colors">Ecosystem</a>
+                <a href="blog.html" class="text-cyan-400 font-semibold">Intelligence & Blog</a>
+                <a href="index.html#contact" class="hover:text-cyan-400 transition-colors">Secure Access</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="px-5 py-2.5 rounded-xl font-display font-semibold text-sm bg-white/5 border border-white/10 hover:bg-white/10 text-white transition-all">
+                    ← Return to Store
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Blog Hero -->
+    <section class="pt-36 pb-20 px-6 relative z-10">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="text-cyan-400 font-mono text-xs uppercase tracking-widest block mb-4">// CLANDESTINE INTELLIGENCE</span>
+            <h1 class="font-display font-black text-4xl sm:text-6xl text-white tracking-tight mb-6">Engineering & Sovereign Wealth Briefs</h1>
+            <p class="text-slate-400 text-lg max-w-2xl mx-auto">Unfiltered technical analysis, architectural deep-dives, and wealth generation playbooks for independent operators.</p>
+        </div>
+    </section>
+
+    <!-- Featured Article -->
+    <section class="pb-16 px-6 relative z-10">
+        <div class="max-w-5xl mx-auto">
+            <div class="rounded-3xl bg-gradient-to-br from-empire-800/80 to-empire-900/90 border border-white/15 overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-2 group">
+                <div class="relative h-72 lg:h-auto bg-gradient-to-br from-cyan-900/40 via-indigo-900/30 to-purple-900/40 flex items-center justify-center p-8">
+                    <div class="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-overlay" style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80')"></div>
+                    <span class="relative z-10 px-4 py-2 rounded-xl bg-cyan-400/20 border border-cyan-400/30 text-cyan-300 font-mono text-xs">FEATURED DISPATCH</span>
+                </div>
+                <div class="p-8 sm:p-12 flex flex-col justify-center">
+                    <div class="flex items-center gap-4 text-xs font-mono text-slate-400 mb-4">
+                        <span>OCTOBER 24, 2023</span>
+                        <span>•</span>
+                        <span>12 MIN READ</span>
+                    </div>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mb-4 group-hover:text-cyan-400 transition-colors">Building Sub-Second SaaS Architectures on Modern Edge Networks</h2>
+                    <p class="text-slate-400 text-sm sm:text-base mb-6 leading-relaxed">An exhaustive guide to eliminating database roundtrips, leveraging serverless worker threads, and achieving zero-latency global delivery.</p>
+                    <button onclick="openArticleModal('Building Sub-Second SaaS Architectures on Modern Edge Networks', 'An exhaustive guide to eliminating database roundtrips, leveraging serverless worker threads, and achieving zero-latency global delivery. Modern web applications demand instantaneous response times. When your user base spans across Tokyo, New York, and London, traditional centralized server architectures become obsolete bottlenecks.\n\n1. Edge Computing Fundamentals\nBy shifting compute closer to the client using distributed edge nodes, we reduce latency down to single-digit milliseconds.\n\n2. Intelligent Caching Layers\nImplementing immutable asset storage combined with stale-while-revalidate caching headers guarantees instant renders.')" class="inline-flex items-center gap-2 text-cyan-400 font-display font-bold text-sm hover:gap-3 transition-all">
+                        Read Full Briefing →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles Grid -->
+    <section class="pb-28 px-6 relative z-10">
+        <div class="max-w-5xl mx-auto">
+            <h3 class="font-display font-bold text-2xl text-white mb-8">Recent Dispatches</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <article class="p-8 rounded-3xl bg-empire-800/40 border border-white/10 backdrop-blur-xl hover:border-cyan-500/50 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center gap-3 text-xs font-mono text-slate-400 mb-4">
+                            <span class="text-cyan-400">AI AGENTS</span>
+                            <span>•</span>
+                            <span>8 MIN READ</span>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-white mb-3 group-hover:text-cyan-400 transition-colors">Autonomous LLM Agents as 24/7 Revenue Generators</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Deploying self-correcting prompt loops and multi-agent workflows to handle customer onboarding, lead qualification, and cold outreach.</p>
+                    </div>
+                    <button onclick="openArticleModal('Autonomous LLM Agents as 24/7 Revenue Generators', 'Deploying self-correcting prompt loops and multi-agent workflows to handle customer onboarding, lead qualification, and cold outreach.\n\nAutonomous agents have transitioned from experimental toys to critical enterprise infrastructure. By combining LangChain architectures with localized vector embeddings, solo founders can operate like 50-person corporations.')" class="inline-flex items-center gap-2 text-cyan-400 font-display font-semibold text-sm hover:gap-3 transition-all">
+                        Read Dispatch →
+                    </button>
+                </article>
+
+                <article class="p-8 rounded-3xl bg-empire-800/40 border border-white/10 backdrop-blur-xl hover:border-indigo-500/50 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center gap-3 text-xs font-mono text-slate-400 mb-4">
+                            <span class="text-indigo-400">UI/UX PRO MAX</span>
+                            <span>•</span>
+                            <span>10 MIN READ</span>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-white mb-3 group-hover:text-indigo-400 transition-colors">The Death of Templated SaaS: Designing for Emotional Resonance</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Why generic Tailwind templates repel high-value clients and how opinionated color theory, custom typography, and GSAP motion drive conversion.</p>
+                    </div>
+                    <button onclick="openArticleModal('The Death of Templated SaaS: Designing for Emotional Resonance', 'Why generic Tailwind templates repel high-value clients and how opinionated color theory, custom typography, and GSAP motion drive conversion.\n\nWhen every startup uses the exact same hero component and indigo gradient glow, users experience banner blindness. True brand equity requires deliberate aesthetic choices and precise micro-interactions.')" class="inline-flex items-center gap-2 text-indigo-400 font-display font-semibold text-sm hover:gap-3 transition-all">
+                        Read Dispatch →
+                    </button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Article Modal -->
+    <div id="article-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-empire-950/85 backdrop-blur-xl opacity-0 pointer-events-none transition-all duration-300">
+        <div class="w-full max-w-2xl bg-empire-900 border border-white/15 rounded-3xl p-8 shadow-2xl relative scale-95 transition-transform duration-300 max-h-[85vh] overflow-y-auto" id="article-modal-content">
+            <button onclick="closeArticleModal()" class="absolute top-6 right-6 p-2 rounded-full bg-white/5 text-slate-400 hover:text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <span id="modal-article-tag" class="text-cyan-400 font-mono text-xs uppercase tracking-widest block mb-2">// BRIEFING</span>
+            <h3 id="modal-article-title" class="font-display font-black text-2xl sm:text-3xl text-white mb-6">Article Title</h3>
+            <div id="modal-article-body" class="text-slate-300 text-base leading-relaxed space-y-4 font-normal">
+                <!-- Content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-12 px-6 relative z-10 bg-empire-950 text-center">
+        <div class="max-w-7xl mx-auto text-slate-500 text-xs font-mono">
+            © DIGITAL EMPIRE PRO. SECURE INTELLIGENCE NETWORK.
+        </div>
+    </footer>
+
+    <script>
+        function openArticleModal(title, text) {
+            document.getElementById('modal-article-title').innerText = title;
+            document.getElementById('modal-article-body').innerHTML = text.replace(/\n/g, '<br><br>');
+            const modal = document.getElementById('article-modal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            document.getElementById('article-modal-content').classList.remove('scale-95');
+            document.getElementById('article-modal-content').classList.add('scale-100');
+        }
+
+        function closeArticleModal() {
+            const modal = document.getElementById('article-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            document.getElementById('article-modal-content').classList.remove('scale-100');
+            document.getElementById('article-modal-content').classList.add('scale-95');
+        }
+    </script>
+</body>
+</html>
